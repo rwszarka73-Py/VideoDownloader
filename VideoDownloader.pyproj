@@ -1,0 +1,22 @@
+{
+  "name": "VideoDownloader",
+  "title": "Video Downloader",
+  "version": "1.0.0",
+  "description": "Downloads videos and audio with yt-dlp and converts files with ffmpeg.",
+  "company": "",
+  "copyright": "Rob Szarka",
+  "icon": "icon.svg",
+  "startup": "main.py",
+  "startupForm": "Form1",
+  "interpreter": "/usr/bin/python3",
+  "args": "",
+  "workingDir": "",
+  "env": "",
+  "publishSingleFile": false,
+  "publishDeb": true,
+  "external": false,
+  "references": [],
+  "settings": [],
+  "saveSettingsOnExit": true,
+  "resources": []
+}

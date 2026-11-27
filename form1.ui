@@ -1,0 +1,1298 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Form1</class>
+ <widget class="QMainWindow" name="Form1">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>980</width>
+    <height>700</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>980</width>
+    <height>639</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>Video Downloader</string>
+  </property>
+  <property name="windowIcon">
+   <iconset>
+    <normaloff>icon.svg</normaloff>
+   </iconset>
+  </property>
+  <property name="styleSheet">
+   <string>QWidget { color: #e7e9ee; font-size: 10pt; }
+QMainWindow, #centralwidget { background-color: #16181d; }
+QTabWidget::pane { border: 1px solid #2c3039; border-radius: 6px; background: #1a1d23; top: -1px; }
+QTabBar::tab { background: #1f2229; color: #8b919e; padding: 8px 20px; border: 1px solid #2c3039; border-bottom: none; border-top-left-radius: 6px; border-top-right-radius: 6px; margin-right: 2px; }
+QTabBar::tab:selected { background: #1a1d23; color: #ffffff; border-top: 2px solid #e5484d; }
+QTabBar::tab:hover:!selected { color: #e7e9ee; }
+QGroupBox { border: 1px solid #2c3039; border-radius: 6px; margin-top: 10px; padding-top: 6px; background: #1f2229; }
+QGroupBox::title { subcontrol-origin: margin; left: 10px; padding: 0 4px; color: #8b919e; }
+QLineEdit, QPlainTextEdit, QComboBox, QSpinBox { background: #12141a; border: 1px solid #343944; border-radius: 4px; padding: 3px 6px; selection-background-color: #e5484d; }
+QLineEdit:focus, QPlainTextEdit:focus, QComboBox:focus, QSpinBox:focus { border: 1px solid #e5484d; }
+QSpinBox { padding-right: 20px; }
+QSpinBox::up-button, QSpinBox::down-button { subcontrol-origin: border; width: 18px; background: #23262e; border-left: 1px solid #343944; }
+QSpinBox::up-button { subcontrol-position: top right; border-top-right-radius: 4px; }
+QSpinBox::down-button { subcontrol-position: bottom right; border-bottom-right-radius: 4px; }
+QSpinBox::up-button:hover, QSpinBox::down-button:hover { background: #343944; }
+QSpinBox::up-arrow { image: url(images/up.svg); width: 10px; height: 10px; }
+QSpinBox::down-arrow { image: url(images/down.svg); width: 10px; height: 10px; }
+QComboBox QAbstractItemView { background: #1f2229; border: 1px solid #343944; selection-background-color: #e5484d; }
+QPushButton { background: #2a2e37; border: 1px solid #3a3f4b; border-radius: 5px; padding: 5px 12px; }
+QPushButton:hover { background: #343944; border-color: #4a5060; }
+QPushButton:pressed { background: #23262e; }
+QPushButton:disabled { color: #5d626d; background: #20232a; border-color: #2c3039; }
+#downloadButton, #convertButton { background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #f05157, stop:1 #c9353b); border: none; color: #ffffff; font-weight: bold; }
+#downloadButton:hover, #convertButton:hover { background: #f46368; }
+#downloadButton:disabled, #convertButton:disabled { background: #4a2a2c; color: #9a7b7d; }
+QTreeWidget { background: #12141a; alternate-background-color: #171a20; border: 1px solid #2c3039; border-radius: 4px; }
+QTreeWidget::item { padding: 4px 2px; }
+QTreeWidget::item:selected { background: #3a2226; color: #ffffff; }
+QHeaderView::section { background: #1f2229; color: #8b919e; border: none; border-right: 1px solid #2c3039; border-bottom: 1px solid #2c3039; padding: 5px 6px; }
+QProgressBar { background: #12141a; border: 1px solid #2c3039; border-radius: 4px; text-align: center; color: #e7e9ee; }
+QProgressBar::chunk { background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #c9353b, stop:1 #f05157); border-radius: 3px; }
+QCheckBox, QRadioButton { spacing: 7px; background: transparent; }
+QWidget:disabled { color: #5d626d; }
+QCheckBox::indicator { width: 15px; height: 15px; border: 1px solid #4a5060; border-radius: 4px; background: #12141a; }
+QCheckBox::indicator:hover, QRadioButton::indicator:hover { border-color: #e5484d; }
+QCheckBox::indicator:checked { background: #e5484d; border-color: #e5484d; image: url(images/check.svg); }
+QCheckBox::indicator:disabled { border-color: #2c3039; background: #1a1d23; }
+QCheckBox::indicator:checked:disabled { background: #5a2a2d; border-color: #5a2a2d; }
+QRadioButton::indicator { width: 15px; height: 15px; border: 1px solid #4a5060; border-radius: 8px; background: #12141a; }
+QRadioButton::indicator:checked { border-color: #e5484d; background: qradialgradient(cx:0.5, cy:0.5, radius:0.5, fx:0.5, fy:0.5, stop:0 #e5484d, stop:0.45 #e5484d, stop:0.55 #12141a, stop:1 #12141a); }
+QLabel { background: transparent; }
+#hintLabel, #convHintLabel, #compHintLabel { color: #8b919e; }
+QStatusBar { background: #12141a; color: #8b919e; }
+QScrollBar:vertical { background: #12141a; width: 12px; margin: 0; }
+QScrollBar::handle:vertical { background: #343944; border-radius: 5px; min-height: 24px; margin: 2px; }
+QScrollBar:horizontal { background: #12141a; height: 12px; margin: 0; }
+QScrollBar::handle:horizontal { background: #343944; border-radius: 5px; min-width: 24px; margin: 2px; }
+QScrollBar::add-line, QScrollBar::sub-line { width: 0; height: 0; }</string>
+  </property>
+  <property name="startPosition" stdset="0">
+   <string>CenterParent</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <property name="designSize" stdset="0">
+    <string>980,678</string>
+   </property>
+   <widget class="QTabWidget" name="tabControl1">
+    <property name="geometry">
+     <rect>
+      <x>8</x>
+      <y>8</y>
+      <width>964</width>
+      <height>662</height>
+     </rect>
+    </property>
+    <property name="currentIndex">
+     <number>0</number>
+    </property>
+    <property name="anchor" stdset="0">
+     <string>Top, Bottom, Left, Right</string>
+    </property>
+    <property name="designSize" stdset="0">
+     <string>964,662</string>
+    </property>
+    <widget class="QWidget" name="downloadPage">
+     <attribute name="title">
+      <string>Download</string>
+     </attribute>
+     <widget class="QLabel" name="hintLabel">
+      <property name="geometry">
+       <rect>
+        <x>12</x>
+        <y>10</y>
+        <width>800</width>
+        <height>20</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Paste one or more links, one per line. Playlists and channels work too.</string>
+      </property>
+      <property name="anchor" stdset="0">
+       <string>Top, Left, Right</string>
+      </property>
+     </widget>
+     <widget class="QPlainTextEdit" name="urlBox">
+      <property name="geometry">
+       <rect>
+        <x>12</x>
+        <y>34</y>
+        <width>816</width>
+        <height>84</height>
+       </rect>
+      </property>
+      <property name="placeholderText">
+       <string>https://www.youtube.com/watch?v=...</string>
+      </property>
+      <property name="anchor" stdset="0">
+       <string>Top, Left, Right</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="pasteButton">
+      <property name="geometry">
+       <rect>
+        <x>838</x>
+        <y>34</y>
+        <width>100</width>
+        <height>30</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Paste</string>
+      </property>
+      <property name="anchor" stdset="0">
+       <string>Top, Right</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="clearUrlsButton">
+      <property name="geometry">
+       <rect>
+        <x>838</x>
+        <y>72</y>
+        <width>100</width>
+        <height>30</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Clear</string>
+      </property>
+      <property name="anchor" stdset="0">
+       <string>Top, Right</string>
+      </property>
+     </widget>
+     <widget class="QGroupBox" name="saveGroup">
+      <property name="geometry">
+       <rect>
+        <x>12</x>
+        <y>126</y>
+        <width>926</width>
+        <height>100</height>
+       </rect>
+      </property>
+      <property name="title">
+       <string>Save as</string>
+      </property>
+      <property name="anchor" stdset="0">
+       <string>Top, Left, Right</string>
+      </property>
+      <property name="designSize" stdset="0">
+       <string>926,100</string>
+      </property>
+      <widget class="QRadioButton" name="videoRadio">
+       <property name="geometry">
+        <rect>
+         <x>14</x>
+         <y>30</y>
+         <width>100</width>
+         <height>22</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Video</string>
+       </property>
+       <property name="checked">
+        <bool>true</bool>
+       </property>
+      </widget>
+      <widget class="QRadioButton" name="audioRadio">
+       <property name="geometry">
+        <rect>
+         <x>14</x>
+         <y>62</y>
+         <width>110</width>
+         <height>22</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Audio only</string>
+       </property>
+      </widget>
+      <widget class="QLabel" name="formatLabel">
+       <property name="geometry">
+        <rect>
+         <x>130</x>
+         <y>32</y>
+         <width>60</width>
+         <height>20</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Format:</string>
+       </property>
+      </widget>
+      <widget class="QComboBox" name="formatCombo">
+       <property name="geometry">
+        <rect>
+         <x>192</x>
+         <y>28</y>
+         <width>120</width>
+         <height>26</height>
+        </rect>
+       </property>
+      </widget>
+      <widget class="QLabel" name="qualityLabel">
+       <property name="geometry">
+        <rect>
+         <x>130</x>
+         <y>64</y>
+         <width>60</width>
+         <height>20</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Quality:</string>
+       </property>
+      </widget>
+      <widget class="QComboBox" name="qualityCombo">
+       <property name="geometry">
+        <rect>
+         <x>192</x>
+         <y>60</y>
+         <width>120</width>
+         <height>26</height>
+        </rect>
+       </property>
+      </widget>
+      <widget class="QCheckBox" name="embedThumbCheck">
+       <property name="geometry">
+        <rect>
+         <x>336</x>
+         <y>30</y>
+         <width>170</width>
+         <height>22</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Embed thumbnail</string>
+       </property>
+       <property name="checked">
+        <bool>true</bool>
+       </property>
+      </widget>
+      <widget class="QCheckBox" name="metadataCheck">
+       <property name="geometry">
+        <rect>
+         <x>336</x>
+         <y>62</y>
+         <width>170</width>
+         <height>22</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Add title/artist tags</string>
+       </property>
+       <property name="checked">
+        <bool>true</bool>
+       </property>
+      </widget>
+      <widget class="QCheckBox" name="subsCheck">
+       <property name="geometry">
+        <rect>
+         <x>516</x>
+         <y>30</y>
+         <width>170</width>
+         <height>22</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Subtitles (English)</string>
+       </property>
+      </widget>
+      <widget class="QCheckBox" name="playlistCheck">
+       <property name="geometry">
+        <rect>
+         <x>516</x>
+         <y>62</y>
+         <width>170</width>
+         <height>22</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Whole playlist</string>
+       </property>
+       <property name="checked">
+        <bool>true</bool>
+       </property>
+      </widget>
+      <widget class="QCheckBox" name="h264Check">
+       <property name="geometry">
+        <rect>
+         <x>696</x>
+         <y>30</y>
+         <width>220</width>
+         <height>22</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Prefer H.264 (plays anywhere)</string>
+       </property>
+       <property name="checked">
+        <bool>true</bool>
+       </property>
+      </widget>
+      <widget class="QCheckBox" name="keepCheck">
+       <property name="geometry">
+        <rect>
+         <x>696</x>
+         <y>62</y>
+         <width>220</width>
+         <height>22</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Keep original after converting</string>
+       </property>
+      </widget>
+     </widget>
+     <widget class="QLabel" name="folderLabel">
+      <property name="geometry">
+       <rect>
+        <x>12</x>
+        <y>242</y>
+        <width>60</width>
+        <height>20</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Save to:</string>
+      </property>
+     </widget>
+     <widget class="QLineEdit" name="folderBox">
+      <property name="geometry">
+       <rect>
+        <x>76</x>
+        <y>238</y>
+        <width>640</width>
+        <height>28</height>
+       </rect>
+      </property>
+      <property name="anchor" stdset="0">
+       <string>Top, Left, Right</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="browseButton">
+      <property name="geometry">
+       <rect>
+        <x>726</x>
+        <y>237</y>
+        <width>100</width>
+        <height>30</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Browse...</string>
+      </property>
+      <property name="anchor" stdset="0">
+       <string>Top, Right</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="openFolderButton">
+      <property name="geometry">
+       <rect>
+        <x>838</x>
+        <y>237</y>
+        <width>100</width>
+        <height>30</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Open Folder</string>
+      </property>
+      <property name="anchor" stdset="0">
+       <string>Top, Right</string>
+      </property>
+     </widget>
+     <widget class="QTreeWidget" name="queueList">
+      <property name="geometry">
+       <rect>
+        <x>12</x>
+        <y>278</y>
+        <width>926</width>
+        <height>270</height>
+       </rect>
+      </property>
+      <property name="rootIsDecorated">
+       <bool>false</bool>
+      </property>
+      <property name="allColumnsShowFocus">
+       <bool>true</bool>
+      </property>
+      <property name="alternatingRowColors">
+       <bool>true</bool>
+      </property>
+      <column>
+       <property name="text">
+        <string>Title</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Save as</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Progress</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Size</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Speed</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>ETA</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Status</string>
+       </property>
+      </column>
+      <property name="psType" stdset="0">
+       <string>ListView</string>
+      </property>
+      <property name="anchor" stdset="0">
+       <string>Top, Bottom, Left, Right</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="downloadButton">
+      <property name="geometry">
+       <rect>
+        <x>12</x>
+        <y>558</y>
+        <width>140</width>
+        <height>36</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Download</string>
+      </property>
+      <property name="anchor" stdset="0">
+       <string>Bottom, Left</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="cancelButton">
+      <property name="geometry">
+       <rect>
+        <x>160</x>
+        <y>558</y>
+        <width>100</width>
+        <height>36</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Cancel</string>
+      </property>
+      <property name="anchor" stdset="0">
+       <string>Bottom, Left</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="removeButton">
+      <property name="geometry">
+       <rect>
+        <x>268</x>
+        <y>558</y>
+        <width>100</width>
+        <height>36</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Remove</string>
+      </property>
+      <property name="anchor" stdset="0">
+       <string>Bottom, Left</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="clearDoneButton">
+      <property name="geometry">
+       <rect>
+        <x>376</x>
+        <y>558</y>
+        <width>120</width>
+        <height>36</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Clear Finished</string>
+      </property>
+      <property name="anchor" stdset="0">
+       <string>Bottom, Left</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="simulLabel">
+      <property name="geometry">
+       <rect>
+        <x>512</x>
+        <y>566</y>
+        <width>60</width>
+        <height>20</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>At once:</string>
+      </property>
+      <property name="anchor" stdset="0">
+       <string>Bottom, Left</string>
+      </property>
+     </widget>
+     <widget class="QSpinBox" name="simulSpin">
+      <property name="geometry">
+       <rect>
+        <x>574</x>
+        <y>562</y>
+        <width>60</width>
+        <height>28</height>
+       </rect>
+      </property>
+      <property name="minimum">
+       <number>1</number>
+      </property>
+      <property name="maximum">
+       <number>4</number>
+      </property>
+      <property name="value">
+       <number>2</number>
+      </property>
+      <property name="singleStep">
+       <number>1</number>
+      </property>
+      <property name="anchor" stdset="0">
+       <string>Bottom, Left</string>
+      </property>
+     </widget>
+     <widget class="QProgressBar" name="progressBar1">
+      <property name="geometry">
+       <rect>
+        <x>650</x>
+        <y>564</y>
+        <width>288</width>
+        <height>24</height>
+       </rect>
+      </property>
+      <property name="minimum">
+       <number>0</number>
+      </property>
+      <property name="maximum">
+       <number>100</number>
+      </property>
+      <property name="value">
+       <number>0</number>
+      </property>
+      <property name="anchor" stdset="0">
+       <string>Bottom, Left, Right</string>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="convertPage">
+     <attribute name="title">
+      <string>Convert</string>
+     </attribute>
+     <widget class="QLabel" name="convHintLabel">
+      <property name="geometry">
+       <rect>
+        <x>12</x>
+        <y>10</y>
+        <width>800</width>
+        <height>20</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Add audio or video files (or drag them in), pick a format, then click Convert.</string>
+      </property>
+      <property name="anchor" stdset="0">
+       <string>Top, Left, Right</string>
+      </property>
+     </widget>
+     <widget class="QTreeWidget" name="convertList">
+      <property name="geometry">
+       <rect>
+        <x>12</x>
+        <y>34</y>
+        <width>816</width>
+        <height>332</height>
+       </rect>
+      </property>
+      <property name="rootIsDecorated">
+       <bool>false</bool>
+      </property>
+      <property name="allColumnsShowFocus">
+       <bool>true</bool>
+      </property>
+      <property name="alternatingRowColors">
+       <bool>true</bool>
+      </property>
+      <column>
+       <property name="text">
+        <string>File</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Length</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Convert to</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Progress</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Status</string>
+       </property>
+      </column>
+      <property name="psType" stdset="0">
+       <string>ListView</string>
+      </property>
+      <property name="anchor" stdset="0">
+       <string>Top, Bottom, Left, Right</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="addFilesButton">
+      <property name="geometry">
+       <rect>
+        <x>838</x>
+        <y>34</y>
+        <width>100</width>
+        <height>30</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Add Files...</string>
+      </property>
+      <property name="anchor" stdset="0">
+       <string>Top, Right</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="removeFilesButton">
+      <property name="geometry">
+       <rect>
+        <x>838</x>
+        <y>72</y>
+        <width>100</width>
+        <height>30</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Remove</string>
+      </property>
+      <property name="anchor" stdset="0">
+       <string>Top, Right</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="clearFilesButton">
+      <property name="geometry">
+       <rect>
+        <x>838</x>
+        <y>110</y>
+        <width>100</width>
+        <height>30</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Clear</string>
+      </property>
+      <property name="anchor" stdset="0">
+       <string>Top, Right</string>
+      </property>
+     </widget>
+     <widget class="QGroupBox" name="convGroup">
+      <property name="geometry">
+       <rect>
+        <x>12</x>
+        <y>376</y>
+        <width>926</width>
+        <height>100</height>
+       </rect>
+      </property>
+      <property name="title">
+       <string>Convert to</string>
+      </property>
+      <property name="anchor" stdset="0">
+       <string>Bottom, Left, Right</string>
+      </property>
+      <property name="designSize" stdset="0">
+       <string>926,100</string>
+      </property>
+      <widget class="QRadioButton" name="convAudioRadio">
+       <property name="geometry">
+        <rect>
+         <x>14</x>
+         <y>30</y>
+         <width>100</width>
+         <height>22</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Audio</string>
+       </property>
+       <property name="checked">
+        <bool>true</bool>
+       </property>
+      </widget>
+      <widget class="QRadioButton" name="convVideoRadio">
+       <property name="geometry">
+        <rect>
+         <x>14</x>
+         <y>62</y>
+         <width>100</width>
+         <height>22</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Video</string>
+       </property>
+      </widget>
+      <widget class="QLabel" name="convFormatLabel">
+       <property name="geometry">
+        <rect>
+         <x>130</x>
+         <y>32</y>
+         <width>60</width>
+         <height>20</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Format:</string>
+       </property>
+      </widget>
+      <widget class="QComboBox" name="convFormatCombo">
+       <property name="geometry">
+        <rect>
+         <x>192</x>
+         <y>28</y>
+         <width>120</width>
+         <height>26</height>
+        </rect>
+       </property>
+      </widget>
+      <widget class="QLabel" name="convQualityLabel">
+       <property name="geometry">
+        <rect>
+         <x>130</x>
+         <y>64</y>
+         <width>60</width>
+         <height>20</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Quality:</string>
+       </property>
+      </widget>
+      <widget class="QComboBox" name="convQualityCombo">
+       <property name="geometry">
+        <rect>
+         <x>192</x>
+         <y>60</y>
+         <width>150</width>
+         <height>26</height>
+        </rect>
+       </property>
+      </widget>
+      <widget class="QCheckBox" name="copyCheck">
+       <property name="geometry">
+        <rect>
+         <x>366</x>
+         <y>30</y>
+         <width>300</width>
+         <height>22</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Fast copy (no re-encode; video only)</string>
+       </property>
+      </widget>
+      <widget class="QCheckBox" name="sameFolderCheck">
+       <property name="geometry">
+        <rect>
+         <x>366</x>
+         <y>62</y>
+         <width>300</width>
+         <height>22</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Save next to the original file</string>
+       </property>
+       <property name="checked">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </widget>
+     <widget class="QLabel" name="convFolderLabel">
+      <property name="geometry">
+       <rect>
+        <x>12</x>
+        <y>492</y>
+        <width>60</width>
+        <height>20</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Save to:</string>
+      </property>
+      <property name="anchor" stdset="0">
+       <string>Bottom, Left</string>
+      </property>
+     </widget>
+     <widget class="QLineEdit" name="convFolderBox">
+      <property name="geometry">
+       <rect>
+        <x>76</x>
+        <y>488</y>
+        <width>640</width>
+        <height>28</height>
+       </rect>
+      </property>
+      <property name="anchor" stdset="0">
+       <string>Bottom, Left, Right</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="convBrowseButton">
+      <property name="geometry">
+       <rect>
+        <x>726</x>
+        <y>487</y>
+        <width>100</width>
+        <height>30</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Browse...</string>
+      </property>
+      <property name="anchor" stdset="0">
+       <string>Bottom, Right</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="convOpenButton">
+      <property name="geometry">
+       <rect>
+        <x>838</x>
+        <y>487</y>
+        <width>100</width>
+        <height>30</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Open Folder</string>
+      </property>
+      <property name="anchor" stdset="0">
+       <string>Bottom, Right</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="convertButton">
+      <property name="geometry">
+       <rect>
+        <x>12</x>
+        <y>558</y>
+        <width>140</width>
+        <height>36</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Convert</string>
+      </property>
+      <property name="anchor" stdset="0">
+       <string>Bottom, Left</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="convCancelButton">
+      <property name="geometry">
+       <rect>
+        <x>160</x>
+        <y>558</y>
+        <width>100</width>
+        <height>36</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Cancel</string>
+      </property>
+      <property name="anchor" stdset="0">
+       <string>Bottom, Left</string>
+      </property>
+     </widget>
+     <widget class="QProgressBar" name="convProgressBar">
+      <property name="geometry">
+       <rect>
+        <x>276</x>
+        <y>564</y>
+        <width>662</width>
+        <height>24</height>
+       </rect>
+      </property>
+      <property name="minimum">
+       <number>0</number>
+      </property>
+      <property name="maximum">
+       <number>100</number>
+      </property>
+      <property name="value">
+       <number>0</number>
+      </property>
+      <property name="anchor" stdset="0">
+       <string>Bottom, Left, Right</string>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="componentsPage">
+     <attribute name="title">
+      <string>Components</string>
+     </attribute>
+     <widget class="QLabel" name="compHintLabel">
+      <property name="geometry">
+       <rect>
+        <x>12</x>
+        <y>10</y>
+        <width>926</width>
+        <height>20</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>These free tools do the work. Install them once; click Update now and then to keep YouTube working.</string>
+      </property>
+      <property name="anchor" stdset="0">
+       <string>Top, Left, Right</string>
+      </property>
+     </widget>
+     <widget class="QTreeWidget" name="componentsList">
+      <property name="geometry">
+       <rect>
+        <x>12</x>
+        <y>36</y>
+        <width>926</width>
+        <height>124</height>
+       </rect>
+      </property>
+      <property name="rootIsDecorated">
+       <bool>false</bool>
+      </property>
+      <property name="allColumnsShowFocus">
+       <bool>true</bool>
+      </property>
+      <property name="alternatingRowColors">
+       <bool>true</bool>
+      </property>
+      <column>
+       <property name="text">
+        <string>Tool</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Status</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Version</string>
+       </property>
+      </column>
+      <column>
+       <property name="text">
+        <string>Location</string>
+       </property>
+      </column>
+      <property name="psType" stdset="0">
+       <string>ListView</string>
+      </property>
+      <property name="anchor" stdset="0">
+       <string>Top, Left, Right</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="installButton">
+      <property name="geometry">
+       <rect>
+        <x>12</x>
+        <y>170</y>
+        <width>200</width>
+        <height>32</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Install / Update Selected</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="installAllButton">
+      <property name="geometry">
+       <rect>
+        <x>220</x>
+        <y>170</y>
+        <width>180</width>
+        <height>32</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Install / Update All</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="checkCompButton">
+      <property name="geometry">
+       <rect>
+        <x>408</x>
+        <y>170</y>
+        <width>120</width>
+        <height>32</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Check Again</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="compFolderButton">
+      <property name="geometry">
+       <rect>
+        <x>536</x>
+        <y>170</y>
+        <width>150</width>
+        <height>32</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Open Tools Folder</string>
+      </property>
+     </widget>
+     <widget class="QGroupBox" name="optGroup">
+      <property name="geometry">
+       <rect>
+        <x>12</x>
+        <y>216</y>
+        <width>926</width>
+        <height>210</height>
+       </rect>
+      </property>
+      <property name="title">
+       <string>Download options</string>
+      </property>
+      <property name="anchor" stdset="0">
+       <string>Top, Left, Right</string>
+      </property>
+      <property name="designSize" stdset="0">
+       <string>926,210</string>
+      </property>
+      <widget class="QLabel" name="cookiesLabel">
+       <property name="geometry">
+        <rect>
+         <x>14</x>
+         <y>34</y>
+         <width>170</width>
+         <height>20</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Cookies from browser:</string>
+       </property>
+      </widget>
+      <widget class="QComboBox" name="cookiesCombo">
+       <property name="geometry">
+        <rect>
+         <x>190</x>
+         <y>30</y>
+         <width>160</width>
+         <height>26</height>
+        </rect>
+       </property>
+      </widget>
+      <widget class="QLabel" name="cookiesNote">
+       <property name="geometry">
+        <rect>
+         <x>364</x>
+         <y>34</y>
+         <width>540</width>
+         <height>20</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>For age-restricted or members-only videos. Sign in to the site in that browser first.</string>
+       </property>
+       <property name="anchor" stdset="0">
+        <string>Top, Left, Right</string>
+       </property>
+      </widget>
+      <widget class="QLabel" name="nameLabel">
+       <property name="geometry">
+        <rect>
+         <x>14</x>
+         <y>70</y>
+         <width>170</width>
+         <height>20</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>File name:</string>
+       </property>
+      </widget>
+      <widget class="QComboBox" name="nameCombo">
+       <property name="geometry">
+        <rect>
+         <x>190</x>
+         <y>66</y>
+         <width>260</width>
+         <height>26</height>
+        </rect>
+       </property>
+      </widget>
+      <widget class="QCheckBox" name="playlistFolderCheck">
+       <property name="geometry">
+        <rect>
+         <x>470</x>
+         <y>68</y>
+         <width>300</width>
+         <height>22</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Put playlists in their own folder</string>
+       </property>
+       <property name="checked">
+        <bool>true</bool>
+       </property>
+      </widget>
+      <widget class="QLabel" name="rateLabel">
+       <property name="geometry">
+        <rect>
+         <x>14</x>
+         <y>106</y>
+         <width>170</width>
+         <height>20</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Speed limit (KB/s):</string>
+       </property>
+      </widget>
+      <widget class="QSpinBox" name="rateSpin">
+       <property name="geometry">
+        <rect>
+         <x>190</x>
+         <y>102</y>
+         <width>110</width>
+         <height>28</height>
+        </rect>
+       </property>
+       <property name="minimum">
+        <number>0</number>
+       </property>
+       <property name="maximum">
+        <number>1000000</number>
+       </property>
+       <property name="value">
+        <number>0</number>
+       </property>
+       <property name="singleStep">
+        <number>100</number>
+       </property>
+      </widget>
+      <widget class="QLabel" name="extraLabel">
+       <property name="geometry">
+        <rect>
+         <x>14</x>
+         <y>144</y>
+         <width>170</width>
+         <height>20</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Extra yt-dlp options:</string>
+       </property>
+      </widget>
+      <widget class="QLineEdit" name="extraArgsBox">
+       <property name="geometry">
+        <rect>
+         <x>190</x>
+         <y>140</y>
+         <width>718</width>
+         <height>28</height>
+        </rect>
+       </property>
+       <property name="placeholderText">
+        <string>e.g. --sponsorblock-remove all</string>
+       </property>
+       <property name="anchor" stdset="0">
+        <string>Top, Left, Right</string>
+       </property>
+      </widget>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="logPage">
+     <attribute name="title">
+      <string>Log</string>
+     </attribute>
+     <widget class="QPlainTextEdit" name="logBox">
+      <property name="geometry">
+       <rect>
+        <x>12</x>
+        <y>12</y>
+        <width>926</width>
+        <height>536</height>
+       </rect>
+      </property>
+      <property name="readOnly">
+       <bool>true</bool>
+      </property>
+      <property name="lineWrapMode">
+       <enum>QPlainTextEdit::LineWrapMode::NoWrap</enum>
+      </property>
+      <property name="anchor" stdset="0">
+       <string>Top, Bottom, Left, Right</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="clearLogButton">
+      <property name="geometry">
+       <rect>
+        <x>12</x>
+        <y>558</y>
+        <width>110</width>
+        <height>36</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Clear Log</string>
+      </property>
+      <property name="anchor" stdset="0">
+       <string>Bottom, Left</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="copyLogButton">
+      <property name="geometry">
+       <rect>
+        <x>130</x>
+        <y>558</y>
+        <width>110</width>
+        <height>36</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Copy</string>
+      </property>
+      <property name="anchor" stdset="0">
+       <string>Bottom, Left</string>
+      </property>
+     </widget>
+    </widget>
+   </widget>
+  </widget>
+  <widget class="QStatusBar" name="statusbar" />
+ </widget>
+ <resources />
+ <connections />
+</ui>
